@@ -26,6 +26,38 @@
 
 .. _zephyr_4.5:
 
+.. _zephyr_4.5.1:
+
+Zephyr 4.5.1
+############
+
+This is a bugfix release for Zephyr 4.5.0.
+
+Security Vulnerability Related
+******************************
+
+
+Issues fixed
+************
+
+The following issues are addressed by this release:
+
+
+zcbor
+*****
+
+zcbor was updated to version 0.9.3 (from 0.9.1). It fixes several issues in ``zcbor_any_skip()``,
+which is used for example by MCUmgr to skip unknown elements in maps. The recursion depth of
+``zcbor_any_skip()`` is now limited: it fails with ``ZCBOR_ERR_MAX_DEPTH`` if lists and maps are
+nested more than ``ZCBOR_MAX_SKIP_DEPTH`` (default 8) levels deep. The code generator, zcbor.py,
+now supports cbor2 6.x and has several bug fixes.
+
+Release notes can be found at:
+https://github.com/nordicsemi/zcbor/blob/0.9.3/RELEASE_NOTES.md
+
+
+.. _zephyr_4.5.0:
+
 Zephyr 4.5.0
 ############
 
